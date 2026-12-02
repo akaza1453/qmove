@@ -1,18 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QMove</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://qmove.pages.dev/gizlilik/">
-<script>
-  var en = location.hash === '#en' || !/^tr/i.test(navigator.language || '');
-  location.replace(en ? 'https://qmove.pages.dev/en/privacy/' : 'https://qmove.pages.dev/gizlilik/');
-</script>
-<meta http-equiv="refresh" content="0; url=https://qmove.pages.dev/gizlilik/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QMove · Hızlı ve doğrulamalı dosya kopyalama</title>
+<meta name="description" content="QMove, Windows'ta dosya ve klasörleri hızlı, bayt bayt doğrulanmış ve güvenli kopyalar veya taşır. Duraklat-sürdür, animasyonlu görünümler, 12 dil.">
+<meta name="author" content="sharingan">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p>QMove artık <a href="https://qmove.pages.dev/">qmove.pages.dev</a> adresinde. Gizlilik politikası: <a href="https://qmove.pages.dev/gizlilik/">Türkçe</a> · <a href="https://qmove.pages.dev/en/privacy/">English</a></p>
+<a class="skip" href="#ana" data-i18n="skip">İçeriğe geç</a>
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="QMove">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0E1230"/><ellipse cx="16" cy="16" rx="12" ry="4.2" fill="none" stroke="#F0A63A" stroke-width="2.2" transform="rotate(-18 16 16)"/><circle cx="16" cy="16" r="5" fill="#000" stroke="#F0A63A" stroke-width="1.2"/></svg>
+    QMove
+  </a>
+  <nav aria-label="Ana menü">
+    <a class="hide-sm" href="#ozellikler" data-i18n="nav_features">Özellikler</a>
+    <a href="#fiyat" data-i18n="nav_price">Fiyat</a>
+    <a class="hide-sm" href="#sss" data-i18n="nav_faq">SSS</a>
+    <button class="lang" type="button" id="langBtn" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="ana">
+<div class="wrap hero">
+  <div>
+    <h1 data-i18n="h1">Dosyalarını hızlı taşı, her baytını doğrula.</h1>
+    <p class="lead" data-i18n="lead">QMove, Windows'ta dosya ve klasörlerini paralel kopyalar, sonra her dosyayı asıl dosyayla karşılaştırır. Bozuk ya da yarım kopya geride kalmaz.</p>
+    <div class="price-line" data-price>
+      <span class="price-now" data-price-now>4,99 $</span>
+      <span class="price-old" data-price-old hidden>4,99 $</span>
+      <span class="price-note" data-price-note data-i18n="price_once">Tek seferlik ödeme, ömür boyu lisans</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-main" href="#fiyat" data-i18n="cta_buy_jump">Satın al</a>
+      <a class="btn btn-alt" data-trial hidden href="#" data-i18n="cta_trial">14 gün ücretsiz dene</a>
+    </div>
+    <p class="small" data-i18n="req">Windows 10 ve 11 için. İnternet bağlantısı istemez, veri toplamaz.</p>
+  </div>
+  <div class="porthole" aria-hidden="true">
+    <canvas id="bh" width="1000" height="1000"></canvas>
+    <div class="readout"><span data-i18n="ro_copied">Kopyalandı</span> <b id="count">0</b> <span class="ok" data-i18n="ro_ok">✓ doğrulandı</span></div>
+  </div>
+</div>
+
+<section class="block" id="ozellikler" aria-labelledby="h-ozellik">
+  <div class="wrap">
+    <h2 id="h-ozellik" data-i18n="f_title">Windows'un kopyalama penceresinden fazlası</h2>
+    <p class="intro" data-i18n="f_intro">Büyük videolardan binlerce küçük dosyaya, yedeklerden fotoğraf arşivlerine kadar her aktarımı tek pencereden yönetirsin.</p>
+    <div class="features">
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#5B45C9" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg><span data-i18n="f1_t">Paralel ve hızlı</span></h3><p data-i18n="f1_p">Birden çok dosyayı aynı anda kopyalar. İlk açılışta işlemcini ve diskini ölçüp en uygun ayarı kendisi seçer.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#1F8556" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1.2 14.2L7 12.4l1.4-1.4 2.4 2.4 4.8-4.8 1.4 1.4z"/></svg><span data-i18n="f2_t">Bayt bayt doğrulama</span></h3><p data-i18n="f2_p">Kopyalanan her dosya yeniden okunur ve asıl dosyayla karşılaştırılır. Bozuk disk ya da yarım kopya hemen fark edilir.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#5B45C9" aria-hidden="true"><path d="M9.6 14.2 5.4 10l-1.4 1.4 5.6 5.6L20 6.6l-1.4-1.4zM4 19h16v2H4z"/></svg><span data-i18n="f3_t">Güvenli taşıma</span></h3><p data-i18n="f3_p">Taşırken kaynak dosya, ancak kopyası yazılıp doğrulandıktan sonra silinir. Aynı adlı dosyaların üzerine asla yazılmaz.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#5B45C9" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span data-i18n="f4_t">Duraklat ve sürdür</span></h3><p data-i18n="f4_p">Süren aktarımı istediğin an durdur, sonra kaldığı yerden devam et. İptal edersen yarım dosya geride kalmaz.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#5B45C9" aria-hidden="true"><path d="M12 3a9 9 0 0 0-6.4 15.4l1.4-1.4a7 7 0 1 1 9.9 0l1.4 1.4A9 9 0 0 0 12 3zm0 4a5 5 0 0 0-3.5 8.5l1.4-1.4a3 3 0 1 1 4.2 0l1.4 1.4A5 5 0 0 0 12 7zm0 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span data-i18n="f5_t">Yerel ağda şifreli aktarım</span></h3><p data-i18n="f5_p">Aynı ağdaki bilgisayarlara ve telefonlara uçtan uca şifreli dosya gönder. Cihazlar eşleştirme koduyla onaylanır. Bu özellik yalnızca sen açarsan çalışır.</p></div>
+      <div class="feature"><h3><svg viewBox="0 0 24 24" fill="#5B45C9" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm5 14.5a1 1 0 1 0 0 .01z"/></svg><span data-i18n="f6_t">Telefonla çalışır</span></h3><p data-i18n="f6_p">USB ile bağlı Android telefonun klasörlerini kaynak ya da hedef seç. Telefonu QR kodla QMove Mobile uygulamasına eşleştir.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-gorunum">
+  <div class="wrap">
+    <h2 id="h-gorunum" data-i18n="v_title">Dört görünüm, dokuz tema, on iki dil</h2>
+    <p class="intro" data-i18n="v_intro">Sade bir pencere de isteyebilirsin, aktarımı canlı izlemek de.</p>
+    <div class="views">
+      <div class="view"><h3 data-i18n="v1_t">Sürükle-bırak</h3><p data-i18n="v1_p">Tek büyük bırakma alanı. Dosyaları at, gerisini QMove halleder.</p></div>
+      <div class="view"><h3 data-i18n="v2_t">Panel</h3><p data-i18n="v2_p">Kaynak ve hedef yan yana, klasörler arasında hızlı gezinme.</p></div>
+      <div class="view"><h3 data-i18n="v3_t">Karadelik</h3><p data-i18n="v3_p">Dosyalar kara deliğe akar, ilerlemeyi canlı izlersin.</p></div>
+      <div class="view"><h3 data-i18n="v4_t">Uçan daire</h3><p data-i18n="v4_p">Bir uçan daire dosyaları kaynaktan hedefe taşır.</p></div>
+    </div>
+    <p class="shapes" data-i18n="shapes">Animasyonlu görünümlerde beş şekilden birini seçebilirsin: kara delik, halkalı gezegen, uzay istasyonu, kristal ya da su damlası. Koyu, açık, yüksek karşıtlık, orman, okyanus, gün batımı ve daha fazla tema var. Arayüz 12 dilde gelir.</p>
+  </div>
+</section>
+
+<section class="block" id="fiyat" aria-labelledby="h-fiyat">
+  <div class="wrap">
+    <h2 id="h-fiyat" data-i18n="p_title">Bir kez öde, hep kullan</h2>
+    <div class="buy">
+      <div class="buy-box">
+        <div class="price-line" data-price>
+          <span class="price-now" data-price-now>4,99 $</span>
+          <span class="price-old" data-price-old hidden>4,99 $</span>
+          <span class="price-note" data-price-note data-i18n="price_once">Tek seferlik ödeme, ömür boyu lisans</span>
+        </div>
+        <ul>
+          <li data-i18n="inc1">Tüm özellikler, sınırsız aktarım</li>
+          <li data-i18n="inc2">Bu sürümün tüm güncellemeleri ücretsiz</li>
+          <li data-i18n="inc3">Kişisel kullanım için 2 bilgisayar</li>
+          <li data-paddle-only data-i18n="inc4">30 gün içinde koşulsuz para iadesi</li>
+        </ul>
+        <div class="actions">
+          <button class="btn btn-main" type="button" id="buyBtn" data-i18n="cta_buy">Satın al</button>
+          <a class="btn btn-alt" data-trial hidden href="#" data-i18n="cta_trial">14 gün ücretsiz dene</a>
+        </div>
+        <p class="small" id="buyNote" data-i18n="buy_note_paddle">Ödeme, satıcı kaydı olarak Paddle.com üzerinden alınır. Vergiler fiyata eklenebilir.</p>
+      </div>
+      <div class="where">
+        <div><h3 data-i18n="w1_t">Microsoft Store'dan da alabilirsin</h3><p><span data-i18n="w1_p">QMove Microsoft Store'da da satılıyor. Store'dan alırsan lisans Microsoft hesabına bağlanır ve güncellemeler otomatik gelir.</span> <a href="https://apps.microsoft.com/detail/9P8KG0L4B1SC" rel="noopener" data-i18n="w1_a">Store sayfasını aç</a></p></div>
+        <div><h3 data-i18n="w2_t">Lisans anahtarı e-postana gelir</h3><p data-i18n="w2_p">Siteden aldığında lisans anahtarın e-postana gönderilir. Uygulamada Ayarlar bölümüne yapıştırman yeterli. Anahtar bilgisayarında, internete bağlanmadan doğrulanır.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sss" aria-labelledby="h-sss">
+  <div class="wrap">
+    <h2 id="h-sss" data-i18n="q_title">Sık sorulan sorular</h2>
+    <div class="faq">
+      <details data-trial-only><summary data-i18n="q1">Deneme sürümünde neler kısıtlı?</summary><p data-i18n="a1">Hiçbir şey. 14 gün boyunca tüm özellikleri kullanırsın. Süre bitince aktarım başlatmak için lisans gerekir.</p></details>
+      <details><summary data-i18n="q2">Windows'un kendi kopyalamasından farkı ne?</summary><p data-i18n="a2">QMove birden çok dosyayı aynı anda kopyalar, her dosyayı kopyadan sonra doğrular, duraklatıp sürdürmene izin verir ve aynı adlı dosyaların üzerine yazmaz.</p></details>
+      <details><summary data-i18n="q3">Dosyalarım bir yere gönderiliyor mu?</summary><p data-i18n="a3">Hayır. QMove veri toplamaz ve internete bağlanmaz. Yerel ağ özelliği yalnızca senin onayladığın cihazlarla, şifreli çalışır.</p></details>
+      <details><summary data-i18n="q4">Lisansımı başka bilgisayara taşıyabilir miyim?</summary><p data-i18n="a4">Evet. Bir lisans kişisel kullanım için 2 bilgisayarda geçerlidir. Bilgisayar değiştirirsen anahtarını yenisine girmen yeterli.</p></details>
+      <details><summary data-i18n="q5">İade alabilir miyim?</summary><p data-i18n="a5">Evet. Satın aldıktan sonraki 30 gün içinde sebep belirtmeden iade isteyebilirsin. Ayrıntılar iade politikasında.</p></details>
+      <details><summary data-i18n="q6">Hangi Windows sürümlerinde çalışır?</summary><p data-i18n="a6">Windows 10 ve Windows 11 (64 bit). En az 4 GB bellek önerilir.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 sharingan</span>
+    <nav aria-label="Yasal">
+      <a href="gizlilik.html" data-i18n="l_priv">Gizlilik politikası</a>
+      <a href="kosullar.html" data-i18n="l_terms">Kullanım koşulları</a>
+      <a href="iade.html" data-i18n="l_refund">İade politikası</a>
+      <a href="mailto:aydinsamil4@gmail.com" data-i18n="l_contact">İletişim</a>
+    </nav>
+  </div>
+</footer>
+<script src="main.js"></script>
 </body>
 </html>
